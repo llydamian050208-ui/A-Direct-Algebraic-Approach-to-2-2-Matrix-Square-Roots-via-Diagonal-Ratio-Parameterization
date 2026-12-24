@@ -5,7 +5,7 @@
 \usepackage{amsmath, amssymb, amsthm}
 \usepackage{geometry}
 \usepackage{booktabs}
-\usepackage{hyperref}
+\usepackage[colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue]{hyperref}
 
 \geometry{margin=1in}
 
@@ -35,7 +35,7 @@ Given a $2 \times 2$ matrix $M \in \mathbb{C}^{2 \times 2}$, a matrix $X \in \ma
 \begin{equation}
     X^2 = M.
 \end{equation}
-Unlike scalar square roots, a $2 \times 2$ matrix may possess zero, two, four, or infinitely many square roots depending on its algebraic structure. While classical methods rely on characteristic polynomials or similarity transformations, a direct algebraic solution from the quadratic system of matrix entries offers immediate entry-wise transparency.
+Unlike scalar square roots, a $2 \times 2$ matrix may possess zero, two, four, or infinitely many square roots depending on its algebraic structure \cite{higham2008, horn2012}. Classical closed-form solutions typically rely on characteristic polynomials, spectral decomposition, or the Cayley--Hamilton theorem \cite{levinger1980, gbur2011}. In contrast, solving the coupled quadratic system of matrix entries directly via a diagonal ratio parameterization offers immediate entry-wise transparency without invoking eigenvalues or matrix polynomials.
 
 Let $M$ and $X$ be written explicitly as
 \begin{equation}
@@ -58,7 +58,11 @@ Let $M = \begin{pmatrix} m_{11} & m_{12} \\ m_{21} & m_{22} \end{pmatrix}$ with 
     \sqrt{M} = \pm \begin{pmatrix}
         r\sqrt{\dfrac{m_{11}-m_{22}}{r^2-1}} & m_{12}\sqrt{\dfrac{r-1}{(m_{11}-m_{22})(r+1)}} \\[14pt]
         m_{21}\sqrt{\dfrac{r-1}{(m_{11}-m_{22})(r+1)}} & \sqrt{\dfrac{m_{11}-m_{22}}{r^2-1}}
-    \end{pmatrix}.
+    \end{pmatrix},
+\end{equation}
+where the square root branches are chosen consistently such that
+\begin{equation}\label{eq:branch_coupling}
+    \sqrt{\frac{m_{11}-m_{22}}{r^2-1}} \cdot \sqrt{\frac{r-1}{(m_{11}-m_{22})(r+1)}} = \frac{1}{r+1}.
 \end{equation}
 \end{theorem}
 
@@ -81,9 +85,9 @@ Next, since $x_{11} + x_{22} = x_{22}(r + 1) \neq 0$, solving \eqref{eq:sys2} fo
 \end{equation}
 Factoring $r^2 - 1 = (r - 1)(r + 1)$ and canceling the common factor $(r + 1)$ gives
 \begin{equation}
-    x_{12} = \pm m_{12}\sqrt{\frac{r-1}{(m_{11}-m_{22})(r+1)}}.
+    x_{12} = \pm m_{12}\sqrt{\frac{r-1}{(m_{11}-m_{22})(r+1)}},
 \end{equation}
-By symmetry in \eqref{eq:sys3}, $x_{21}$ takes the identical form with $m_{12}$ replaced by $m_{21}$, completing the proof.
+subject to the branch consistency condition \eqref{eq:branch_coupling} so that $x_{12}x_{22}(r+1) = m_{12}$ holds across complex arguments. By symmetry in \eqref{eq:sys3}, $x_{21}$ takes the identical form with $m_{12}$ replaced by $m_{21}$, completing the proof.
 \end{proof}
 
 \subsection{Governing Quadratic Equation for $r$}
@@ -97,7 +101,7 @@ Multiplying both sides by $(r^2 - 1)(m_{11} - m_{22})$ clears the denominators:
 \end{equation}
 Expanding and collecting like powers of $r$ yields a quadratic equation in $r$:
 \begin{equation}\label{eq:r_quadratic}
-    \bigl(\det(M) - m_{22}^2\bigr)r^2 + 2m_{12}m_{21}r + \bigl(m_{11}^2 - m_{11}m_{22} - m_{12}m_{21}\bigr) = 0,
+    \bigl(m_{22}^2 - \det(M)\bigr)r^2 - 2m_{12}m_{21}r + \bigl(m_{11}^2 - m_{11}m_{22} + m_{12}m_{21}\bigr) = 0,
 \end{equation}
 where $\det(M) = m_{11}m_{22} - m_{12}m_{21}$. In general, \eqref{eq:r_quadratic} admits two solutions for $r$; combined with the overall $\pm$ sign in \eqref{eq:primary_formula}, this recovers all four square roots of $M$.
 
@@ -114,7 +118,7 @@ Suppose $x_{11} \neq 0$ and $x_{11} + x_{22} \neq 0$. Setting $r = x_{22}/x_{11}
 \end{equation}
 where $r$ satisfies the reciprocal quadratic equation
 \begin{equation}\label{eq:inv_r_quadratic}
-    \bigl(m_{11}^2 - m_{11}m_{22} - m_{12}m_{21}\bigr)r^2 + 2m_{12}m_{21}r + \bigl(\det(M) - m_{22}^2\bigr) = 0.
+    \bigl(m_{11}^2 - m_{11}m_{22} + m_{12}m_{21}\bigr)r^2 - 2m_{12}m_{21}r + \bigl(m_{22}^2 - \det(M)\bigr) = 0.
 \end{equation}
 \end{corollary}
 
@@ -127,7 +131,7 @@ the diagonal and off-diagonal radicals transform directly into \eqref{eq:inverse
 \end{proof}
 
 \section{Classification of Singular and Edge Cases}
-Together, \eqref{eq:primary_formula} and \eqref{eq:inverse_formula} cover all matrices whose square roots have at least one non-zero diagonal entry and $m_{11} \neq m_{22}$. The remaining boundary cases occur when $r = \pm 1$ or $m_{11} = m_{22}$, summarized in Table~\ref{tab:cases}.
+Together, \eqref{eq:primary_formula} and \eqref{eq:inverse_formula} cover all matrices whose square roots have at least one non-zero diagonal entry and $m_{11} \neq m_{22}$. The remaining boundary cases occur when $r = \pm 1$ or $m_{11} = m_{22}$ \cite{levinger1980, northshield2010}, summarized in Table~\ref{tab:cases}.
 
 \begin{table}[h!]
 \centering
@@ -155,28 +159,58 @@ Consider the matrix
 \end{equation}
 Here $m_{11} = 10$, $m_{12} = 6$, $m_{21} = 4$, $m_{22} = 8$, and $\det(M) = 80 - 24 = 56$. Substituting into \eqref{eq:r_quadratic}:
 \begin{align}
-    (56 - 64)r^2 + 2(6)(4)r + (100 - 80 - 24) &= 0 \nonumber \\
-    -8r^2 + 48r - 4 &= 0 \implies 2r^2 - 12r + 1 = 0.
+    (64 - 56)r^2 - 2(6)(4)r + (100 - 80 + 24) &= 0 \nonumber \\
+    8r^2 - 48r + 44 &= 0 \implies 2r^2 - 12r + 11 = 0.
 \end{align}
 Solving for $r$ gives the two ratio roots:
 \begin{equation}
-    r = \frac{12 \pm \sqrt{144 - 8}}{4} = 3 \pm \frac{\sqrt{34}}{2}.
+    r = \frac{12 \pm \sqrt{144 - 88}}{4} = 3 \pm \frac{\sqrt{14}}{2}.
 \end{equation}
-Taking $r = 3 + \frac{\sqrt{34}}{2}$ and noting $m_{11} - m_{22} = 2$, we compute:
+Taking $r = 3 + \frac{\sqrt{14}}{2}$ and noting $m_{11} - m_{22} = 2$, we compute:
 \begin{equation}
-    r^2 - 1 = \left(3 + \frac{\sqrt{34}}{2}\right)^2 - 1 = \frac{33 + 6\sqrt{34}}{2}, \qquad
-    \frac{r-1}{r+1} = \frac{4 + \sqrt{34}}{8 + \sqrt{34}}.
+    r^2 - 1 = \left(3 + \frac{\sqrt{14}}{2}\right)^2 - 1 = \frac{23 + 6\sqrt{14}}{2}, \qquad
+    \frac{r-1}{r+1} = \frac{4 + \sqrt{14}}{8 + \sqrt{14}}.
 \end{equation}
-Substituting these values into \eqref{eq:primary_formula} yields two square roots (with the remaining two obtained from $r = 3 - \frac{\sqrt{34}}{2}$):
+Substituting these values into \eqref{eq:primary_formula} yields two square roots (with the remaining two obtained from $r = 3 - \frac{\sqrt{14}}{2}$):
 \begin{equation}
     \sqrt{M} = \pm \begin{pmatrix}
-        \left(3 + \dfrac{\sqrt{34}}{2}\right)\dfrac{2}{\sqrt{33 + 6\sqrt{34}}} & 6\sqrt{\dfrac{4 + \sqrt{34}}{2(8 + \sqrt{34})}} \\[14pt]
-        4\sqrt{\dfrac{4 + \sqrt{34}}{2(8 + \sqrt{34})}} & \dfrac{2}{\sqrt{33 + 6\sqrt{34}}}
+        \left(3 + \dfrac{\sqrt{14}}{2}\right)\dfrac{2}{\sqrt{23 + 6\sqrt{14}}} & 6\sqrt{\dfrac{4 + \sqrt{14}}{2(8 + \sqrt{14})}} \\[14pt]
+        4\sqrt{\dfrac{4 + \sqrt{14}}{2(8 + \sqrt{14})}} & \dfrac{2}{\sqrt{23 + 6\sqrt{14}}}
     \end{pmatrix}.
 \end{equation}
+Direct multiplication confirms that $(\sqrt{M})^2 = M$.
 \end{example}
 
 \section{Conclusion}
-The diagonal ratio parameterization provides a self-contained algebraic pathway to $2 \times 2$ matrix square roots without invoking eigenvalues or matrix polynomials. Pairing the primary $r$-formulation with its inverse-$r$ counterpart ensures numerical and symbolic stability across non-degenerate diagonal regimes, while isolating the $m_{11} = m_{22}$ and zero-trace boundary cases cleanly.
+The diagonal ratio parameterization provides a self-contained algebraic pathway to $2 \times 2$ matrix square roots without invoking eigenvalues or matrix polynomials. Pairing the primary $r$-formulation with its inverse-$r$ counterpart ensures symbolic and algebraic coverage across non-degenerate diagonal regimes, while isolating the $m_{11} = m_{22}$ and zero-trace boundary cases cleanly.
+
+\begin{thebibliography}{9}
+
+\bibitem{higham2008}
+N.~J.~Higham,
+\emph{Functions of Matrices: Theory and Computation},
+Society for Industrial and Applied Mathematics (SIAM), Philadelphia, PA, 2008.
+
+\bibitem{horn2012}
+R.~A.~Horn and C.~R.~Johnson,
+\emph{Matrix Analysis}, 2nd ed.,
+Cambridge University Press, Cambridge, 2012.
+
+\bibitem{levinger1980}
+B.~W.~Levinger,
+``The Square Root of a $2 \times 2$ Matrix,''
+\emph{Mathematics Magazine}, vol.~53, no.~4, pp.~222--224, 1980.
+
+\bibitem{northshield2010}
+S.~Northshield,
+``Square Roots of $2 \times 2$ Matrices,''
+\emph{Contemporary Mathematics}, vol.~517, pp.~289--304, 2010.
+
+\bibitem{gbur2011}
+G.~J.~Gbur,
+\emph{Mathematical Methods for Optical Physics and Engineering},
+Cambridge University Press, Cambridge, 2011.
+
+\end{thebibliography}
 
 \end{document}
