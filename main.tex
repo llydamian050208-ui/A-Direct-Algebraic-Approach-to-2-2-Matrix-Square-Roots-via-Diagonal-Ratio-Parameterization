@@ -1,0 +1,182 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\geometry{margin=1in}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}{Corollary}[theorem]
+\newtheorem{proposition}{Proposition}[section]
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{example}{Example}[section]
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}[section]
+
+\title{\textbf{A Direct Algebraic Approach to $2 \times 2$ Matrix Square Roots via Diagonal Ratio Parameterization}}
+\author{Long Yat Damian Lau}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Computing the square root of a $2 \times 2$ matrix is traditionally approached via eigenvalue decomposition, Jordan canonical form, or the Cayley--Hamilton theorem. In this paper, we present a direct entry-by-entry algebraic method that avoids spectral decomposition. By introducing a dimensionless ratio parameter $r$ relating the main diagonal entries of the square root matrix, we derive closed-form expressions for all entries of $\sqrt{M}$, along with a dual inverse-$r$ formulation that eliminates division-by-zero singularities when a diagonal element vanishes. We further establish the governing quadratic equation for $r$ strictly in terms of the entries of $M$ and classify all degenerate edge cases.
+\end{abstract}
+
+\section{Introduction}
+Given a $2 \times 2$ matrix $M \in \mathbb{C}^{2 \times 2}$, a matrix $X \in \mathbb{C}^{2 \times 2}$ is called a \emph{square root} of $M$ if it satisfies
+\begin{equation}
+    X^2 = M.
+\end{equation}
+Unlike scalar square roots, a $2 \times 2$ matrix may possess zero, two, four, or infinitely many square roots depending on its algebraic structure. While classical methods rely on characteristic polynomials or similarity transformations, a direct algebraic solution from the quadratic system of matrix entries offers immediate entry-wise transparency.
+
+Let $M$ and $X$ be written explicitly as
+\begin{equation}
+    M = \begin{pmatrix} m_{11} & m_{12} \\ m_{21} & m_{22} \end{pmatrix}, \qquad 
+    X = \begin{pmatrix} x_{11} & x_{12} \\ x_{21} & x_{22} \end{pmatrix}.
+\end{equation}
+Expanding $X^2 = M$ yields a coupled system of four scalar quadratic equations:
+\begin{align}
+    x_{11}^2 + x_{12}x_{21} &= m_{11}, \label{eq:sys1} \\
+    x_{12}(x_{11} + x_{22}) &= m_{12}, \label{eq:sys2} \\
+    x_{21}(x_{11} + x_{22}) &= m_{21}, \label{eq:sys3} \\
+    x_{12}x_{21} + x_{22}^2 &= m_{22}. \label{eq:sys4}
+\end{align}
+
+\section{The Direct $r$-Parameterization}
+
+\begin{theorem}[Primary $r$-Formulation]
+Let $M = \begin{pmatrix} m_{11} & m_{12} \\ m_{21} & m_{22} \end{pmatrix}$ with $m_{11} \neq m_{22}$. Suppose $X$ is a square root of $M$ with $x_{22} \neq 0$ and $\operatorname{tr}(X) = x_{11} + x_{22} \neq 0$. Defining the diagonal ratio $r = x_{11}/x_{22}$ ($r \neq \pm 1$), the square root $\sqrt{M}$ is given in closed form by
+\begin{equation}\label{eq:primary_formula}
+    \sqrt{M} = \pm \begin{pmatrix}
+        r\sqrt{\dfrac{m_{11}-m_{22}}{r^2-1}} & m_{12}\sqrt{\dfrac{r-1}{(m_{11}-m_{22})(r+1)}} \\[14pt]
+        m_{21}\sqrt{\dfrac{r-1}{(m_{11}-m_{22})(r+1)}} & \sqrt{\dfrac{m_{11}-m_{22}}{r^2-1}}
+    \end{pmatrix}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Subtracting \eqref{eq:sys4} from \eqref{eq:sys1} eliminates the off-diagonal product $x_{12}x_{21}$, yielding
+\begin{equation}\label{eq:diag_diff}
+    x_{11}^2 - x_{22}^2 = m_{11} - m_{22}.
+\end{equation}
+Substituting $x_{11} = r x_{22}$ into \eqref{eq:diag_diff} gives
+\begin{equation}
+    x_{22}^2 (r^2 - 1) = m_{11} - m_{22} \implies x_{22} = \pm \sqrt{\frac{m_{11} - m_{22}}{r^2 - 1}}.
+\end{equation}
+Consequently, the upper-left entry is
+\begin{equation}
+    x_{11} = r x_{22} = \pm r \sqrt{\frac{m_{11} - m_{22}}{r^2 - 1}}.
+\end{equation}
+Next, since $x_{11} + x_{22} = x_{22}(r + 1) \neq 0$, solving \eqref{eq:sys2} for $x_{12}$ yields
+\begin{equation}
+    x_{12} = \frac{m_{12}}{x_{22}(r+1)} = \pm \frac{m_{12}}{(r+1)\sqrt{\dfrac{m_{11}-m_{22}}{r^2-1}}} = \pm m_{12}\sqrt{\frac{r^2-1}{(m_{11}-m_{22})(r+1)^2}}.
+\end{equation}
+Factoring $r^2 - 1 = (r - 1)(r + 1)$ and canceling the common factor $(r + 1)$ gives
+\begin{equation}
+    x_{12} = \pm m_{12}\sqrt{\frac{r-1}{(m_{11}-m_{22})(r+1)}}.
+\end{equation}
+By symmetry in \eqref{eq:sys3}, $x_{21}$ takes the identical form with $m_{12}$ replaced by $m_{21}$, completing the proof.
+\end{proof}
+
+\subsection{Governing Quadratic Equation for $r$}
+To express $r$ solely in terms of the entries of $M$, we substitute the parameterized entries of $X$ back into \eqref{eq:sys1}:
+\begin{equation}
+    r^2\left(\frac{m_{11}-m_{22}}{r^2-1}\right) + m_{12}m_{21}\left(\frac{r-1}{(m_{11}-m_{22})(r+1)}\right) = m_{11}.
+\end{equation}
+Multiplying both sides by $(r^2 - 1)(m_{11} - m_{22})$ clears the denominators:
+\begin{equation}
+    r^2(m_{11}-m_{22})^2 + m_{12}m_{21}(r-1)^2 = m_{11}(m_{11}-m_{22})(r^2-1).
+\end{equation}
+Expanding and collecting like powers of $r$ yields a quadratic equation in $r$:
+\begin{equation}\label{eq:r_quadratic}
+    \bigl(\det(M) - m_{22}^2\bigr)r^2 + 2m_{12}m_{21}r + \bigl(m_{11}^2 - m_{11}m_{22} - m_{12}m_{21}\bigr) = 0,
+\end{equation}
+where $\det(M) = m_{11}m_{22} - m_{12}m_{21}$. In general, \eqref{eq:r_quadratic} admits two solutions for $r$; combined with the overall $\pm$ sign in \eqref{eq:primary_formula}, this recovers all four square roots of $M$.
+
+\section{The Dual Inverse-$r$ Formulation}
+The primary parameterization $r = x_{11}/x_{22}$ encounters a coordinate singularity whenever $x_{22} = 0$. To resolve this without altering the algebraic structure, we define the inverse ratio $r_{\mathrm{inv}} = x_{22}/x_{11}$ (equivalently applying the transformation $r \mapsto 1/r$).
+
+\begin{corollary}[Inverse-$r$ Formulation]
+Suppose $x_{11} \neq 0$ and $x_{11} + x_{22} \neq 0$. Setting $r = x_{22}/x_{11}$ ($r \neq \pm 1$), the square root $\sqrt{M}$ is given by
+\begin{equation}\label{eq:inverse_formula}
+    \sqrt{M} = \pm \begin{pmatrix}
+        \sqrt{\dfrac{m_{22}-m_{11}}{r^2-1}} & m_{12}\sqrt{\dfrac{r-1}{(m_{22}-m_{11})(r+1)}} \\[14pt]
+        m_{21}\sqrt{\dfrac{r-1}{(m_{22}-m_{11})(r+1)}} & r\sqrt{\dfrac{m_{22}-m_{11}}{r^2-1}}
+    \end{pmatrix},
+\end{equation}
+where $r$ satisfies the reciprocal quadratic equation
+\begin{equation}\label{eq:inv_r_quadratic}
+    \bigl(m_{11}^2 - m_{11}m_{22} - m_{12}m_{21}\bigr)r^2 + 2m_{12}m_{21}r + \bigl(\det(M) - m_{22}^2\bigr) = 0.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Replacing $r$ with $1/r$ in \eqref{eq:primary_formula} and noting that
+\begin{equation}
+    \frac{m_{11}-m_{22}}{(1/r)^2 - 1} = \frac{r^2(m_{11}-m_{22})}{1 - r^2} = \frac{r^2(m_{22}-m_{11})}{r^2 - 1},
+\end{equation}
+the diagonal and off-diagonal radicals transform directly into \eqref{eq:inverse_formula}. Reversing the order of coefficients in \eqref{eq:r_quadratic} yields \eqref{eq:inv_r_quadratic}.
+\end{proof}
+
+\section{Classification of Singular and Edge Cases}
+Together, \eqref{eq:primary_formula} and \eqref{eq:inverse_formula} cover all matrices whose square roots have at least one non-zero diagonal entry and $m_{11} \neq m_{22}$. The remaining boundary cases occur when $r = \pm 1$ or $m_{11} = m_{22}$, summarized in Table~\ref{tab:cases}.
+
+\begin{table}[h!]
+\centering
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Condition} & \textbf{Structural Implication} & \textbf{Resolution / Formula} \\
+\midrule
+$x_{22} \neq 0, \; m_{11} \neq m_{22}$ & General case ($r \neq \pm 1$) & Primary $r$-formula \eqref{eq:primary_formula} \\
+$x_{22} = 0, \; x_{11} \neq 0$ & $r_{\mathrm{inv}} = 0$ & Inverse-$r$ formula \eqref{eq:inverse_formula} \\
+$m_{11} = m_{22}, \; r = 1$ & $x_{11} = x_{22} \neq 0$ & $x_{11} = x_{22} = \pm\sqrt{\frac{m_{11} \pm \sqrt{m_{12}m_{21}}}{2}}$, \; $x_{12} = \frac{m_{12}}{2x_{11}}$, \; $x_{21} = \frac{m_{21}}{2x_{11}}$ \\
+$r = -1$ ($x_{11} + x_{22} = 0$) & $\operatorname{tr}(X) = 0 \implies M = kI$ & If $M = kI$, infinitely many roots ($x_{11}^2 + x_{12}x_{21} = k$); \\
+ & & if $M \neq kI$ and $m_{12}$ or $m_{21} \neq 0$, no square root exists. \\
+\bottomrule
+\end{tabular}
+\caption{Complete classification of $2 \times 2$ matrix square root regimes.}
+\label{tab:cases}
+\end{table}
+
+\section{Worked Example}
+\begin{example}
+Consider the matrix
+\begin{equation}
+    M = \begin{pmatrix} 10 & 6 \\ 4 & 8 \end{pmatrix}.
+\end{equation}
+Here $m_{11} = 10$, $m_{12} = 6$, $m_{21} = 4$, $m_{22} = 8$, and $\det(M) = 80 - 24 = 56$. Substituting into \eqref{eq:r_quadratic}:
+\begin{align}
+    (56 - 64)r^2 + 2(6)(4)r + (100 - 80 - 24) &= 0 \nonumber \\
+    -8r^2 + 48r - 4 &= 0 \implies 2r^2 - 12r + 1 = 0.
+\end{align}
+Solving for $r$ gives the two ratio roots:
+\begin{equation}
+    r = \frac{12 \pm \sqrt{144 - 8}}{4} = 3 \pm \frac{\sqrt{34}}{2}.
+\end{equation}
+Taking $r = 3 + \frac{\sqrt{34}}{2}$ and noting $m_{11} - m_{22} = 2$, we compute:
+\begin{equation}
+    r^2 - 1 = \left(3 + \frac{\sqrt{34}}{2}\right)^2 - 1 = \frac{33 + 6\sqrt{34}}{2}, \qquad
+    \frac{r-1}{r+1} = \frac{4 + \sqrt{34}}{8 + \sqrt{34}}.
+\end{equation}
+Substituting these values into \eqref{eq:primary_formula} yields two square roots (with the remaining two obtained from $r = 3 - \frac{\sqrt{34}}{2}$):
+\begin{equation}
+    \sqrt{M} = \pm \begin{pmatrix}
+        \left(3 + \dfrac{\sqrt{34}}{2}\right)\dfrac{2}{\sqrt{33 + 6\sqrt{34}}} & 6\sqrt{\dfrac{4 + \sqrt{34}}{2(8 + \sqrt{34})}} \\[14pt]
+        4\sqrt{\dfrac{4 + \sqrt{34}}{2(8 + \sqrt{34})}} & \dfrac{2}{\sqrt{33 + 6\sqrt{34}}}
+    \end{pmatrix}.
+\end{equation}
+\end{example}
+
+\section{Conclusion}
+The diagonal ratio parameterization provides a self-contained algebraic pathway to $2 \times 2$ matrix square roots without invoking eigenvalues or matrix polynomials. Pairing the primary $r$-formulation with its inverse-$r$ counterpart ensures numerical and symbolic stability across non-degenerate diagonal regimes, while isolating the $m_{11} = m_{22}$ and zero-trace boundary cases cleanly.
+
+\end{document}
