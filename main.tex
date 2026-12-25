@@ -101,7 +101,7 @@ Multiplying both sides by $(r^2 - 1)(m_{11} - m_{22})$ clears the denominators:
 \end{equation}
 Expanding and collecting like powers of $r$ yields a quadratic equation in $r$:
 \begin{equation}\label{eq:r_quadratic}
-    \bigl(m_{22}^2 - \det(M)\bigr)r^2 - 2m_{12}m_{21}r + \bigl(m_{11}^2 - m_{11}m_{22} + m_{12}m_{21}\bigr) = 0,
+    \bigl(m_{22}^2 - \det(M)\bigr)r^2 - 2m_{12}m_{21}r + \bigl(m_{11}^2 - \det(M)\bigr) = 0,
 \end{equation}
 where $\det(M) = m_{11}m_{22} - m_{12}m_{21}$. In general, \eqref{eq:r_quadratic} admits two solutions for $r$; combined with the overall $\pm$ sign in \eqref{eq:primary_formula}, this recovers all four square roots of $M$.
 
@@ -118,7 +118,7 @@ Suppose $x_{11} \neq 0$ and $x_{11} + x_{22} \neq 0$. Setting $r = x_{22}/x_{11}
 \end{equation}
 where $r$ satisfies the reciprocal quadratic equation
 \begin{equation}\label{eq:inv_r_quadratic}
-    \bigl(m_{11}^2 - m_{11}m_{22} + m_{12}m_{21}\bigr)r^2 - 2m_{12}m_{21}r + \bigl(m_{22}^2 - \det(M)\bigr) = 0.
+    \bigl(m_{11}^2 - \det(M)\bigr)r^2 - 2m_{12}m_{21}r + \bigl(m_{22}^2 - \det(M)\bigr) = 0.
 \end{equation}
 \end{corollary}
 
@@ -159,7 +159,7 @@ Consider the matrix
 \end{equation}
 Here $m_{11} = 10$, $m_{12} = 6$, $m_{21} = 4$, $m_{22} = 8$, and $\det(M) = 80 - 24 = 56$. Substituting into \eqref{eq:r_quadratic}:
 \begin{align}
-    (64 - 56)r^2 - 2(6)(4)r + (100 - 80 + 24) &= 0 \nonumber \\
+    (64 - 56)r^2 - 2(6)(4)r + (100 - 56) &= 0 \nonumber \\
     8r^2 - 48r + 44 &= 0 \implies 2r^2 - 12r + 11 = 0.
 \end{align}
 Solving for $r$ gives the two ratio roots:
@@ -214,3 +214,4 @@ Cambridge University Press, Cambridge, 2011.
 \end{thebibliography}
 
 \end{document}
+
